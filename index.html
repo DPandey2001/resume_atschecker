@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Tracker Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.21/build/spline-viewer.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass-card" style="display:flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: fixed; top: 0; width: 100%; z-index: 100; background: #4a316b(10, 10, 10, 0.85);">
+        <div class="navbar-brand" style="color: linear-gradient(135deg, #e3e2f1 0%, #3a3ab8 100%); font-weight: 700; font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 24px; height: 24px; color: #667eea;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V9m6 8v-6" />
+            </svg>
+            ATS Tracker
+        </div>
+        <ul class="navbar-links" style="list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0;">
+            <li><a href="#" class="nav-link active" data-target="dashboard" style="color: white; font-weight: 600; text-decoration: none; padding: 0.5rem 1rem; border-radius: 0.375rem;">Dashboard</a></li>
+            <li><a href="#" class="nav-link" data-target="ats-tracker" style="color: white; font-weight: 600; text-decoration: none; padding: 0.5rem 1rem; border-radius: 0.375rem;">ATS Tracker</a></li>
+            <li><a href="#" class="nav-link" data-target="score-checker" style="color: white; font-weight: 600; text-decoration: none; padding: 0.5rem 1rem; border-radius: 0.375rem;">Score Checker</a></li>
+        </ul>
+        <button id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" style="background:none; border:none; cursor:pointer; color:#b0b0b0; font-size:1.5rem; margin-left: 1rem;">
+            🌙
+        </button>
+    </nav>
+    <!-- 3D Background Animation -->
+    <div class="spline-background">
+        <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer>
+    </div>
+    
+    <!-- Animated Particles -->
+    <div class="particles-container" id="particles"></div>
+    
+    <div class="container">
+        <section id="dashboard" style="display: block; margin-top: 90px;">
+            <!-- Hero Section with 3D Elements -->
+            <header class="hero-header">
+        <div class="hero-content">
+            <div class="hero-text" >
+                <h1 class="hero-title">
+                    <span class="gradient-text">ATS Resume Tracker</span>
+                    <!-- <span class="pro-badge">PRO</span> -->
+                </h1>
+                <p class="hero-subtitle">AI-Powered Resume Analysis with Advanced Matching Technology</p>
+                <div class="hero-stats" style="display: flex; gap: 2rem; flex-wrap: nowrap; justify-content: center; margin-bottom: 3rem; width: 100%; overflow-x: auto;">
+                    <div class="stat-pill" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">📄</div>
+                        <span class="stat-number" style="font-size: 1.75rem; font-weight: 700; color: white;">2,847</span>
+                        <span class="stat-label" style="color: #a3a3ff;">Total Resumes Analyzed</span>
+                        <div style="color: #4ade80; font-size: 0.875rem;">+12% from last month</div>
+                    </div>
+                    <div class="stat-pill" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">👥</div>
+                        <span class="stat-number" style="font-size: 1.75rem; font-weight: 700; color: white;">24</span>
+                        <span class="stat-label" style="color: #a3a3ff;">Active Job Postings</span>
+                        <div style="color: #4ade80; font-size: 0.875rem;">+5% from last month</div>
+                    </div>
+                    <div class="stat-pill" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">📈</div>
+                        <span class="stat-number" style="font-size: 1.75rem; font-weight: 700; color: white;">68%</span>
+                        <span class="stat-label" style="color: #a3a3ff;">Average Match Rate</span>
+                        <div style="color: #4ade80; font-size: 0.875rem;">+8% from last month</div>
+                    </div>
+                    <div class="stat-pill" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">⏱️</div>
+                        <span class="stat-number" style="font-size: 1.75rem; font-weight: 700; color: white;">1.2s</span>
+                        <span class="stat-label" style="color: #a3a3ff;">Processing Time</span>
+                        <div style="color: #ef4444; font-size: 0.875rem;">-15% from last month</div>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; margin-left: 180px;">
+                    <button id="startBulkAnalysisBtn" class="btn-primary" style="cursor:pointer;">Start Bulk Analysis</button>
+                    <button id="checkSingleResumeBtn" class="btn-secondary" style="cursor:pointer;">Check Single Resume</button>
+                </div>
+            </div>
+        </div>
+    </header>
+        </section>
+
+        <section id="ats-tracker" style="display: none; margin-top: 90px;">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Input Section -->
+                <div class="input-section glass-card">
+                    <div class="section-header">
+                        <div class="section-icon">💼</div>
+                        <h2>Job Requirements</h2>
+                    </div>
+                    
+                    <div class="job-section">
+                        <div class="form-group floating-label">
+                            <input type="text" id="jobTitle" placeholder=" " required>
+                            <label for="jobTitle">Job Title</label>
+                            <div class="input-decoration"></div>
+                        </div>
+                        
+                        <div class="form-group floating-label">
+                            <textarea id="jobDescription" rows="8" placeholder=" " required></textarea>
+                            <label for="jobDescription">Job Description & Requirements</label>
+                            <div class="input-decoration"></div>
+                        </div>
+                    </div>
+
+                    <div class="upload-section">
+                        <div class="section-header">
+                            <div class="section-icon">📁</div>
+                            <h2>Upload Resumes</h2>
+                        </div>
+                        
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="upload-animation">
+                                <div class="upload-icon-3d">
+                                    <spline-viewer url="https://prod.spline.design/lVQWyqzjznHQ8Ixf/scene.splinecode" class="upload-spline"></spline-viewer>
+                                </div>
+                            </div>
+                            <div class="upload-content">
+                                <h3>Drag & Drop PDF Files</h3>
+                                <p>or <span class="browse-link">browse files</span></p>
+                                <div class="upload-specs">
+                                    <span class="spec-item">📄 PDF Only</span>
+                                    <span class="spec-item">📊 Max 50 Files</span>
+                                    <span class="spec-item">⚡ Instant Processing</span>
+                                </div>
+                            </div>
+                            <input type="file" id="fileInput" multiple accept=".pdf" hidden>
+                        </div>
+                        <div class="col-md-12">
+                        <div class="uploaded-files" id="uploadedFiles"></div>
+
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="processBtn" class="btn-primary" disabled>
+                            <span class="btn-icon">🚀</span>
+                            <span class="btn-text">Analyze Resumes</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                        <button id="clearBtn" class="btn-secondary">
+                            <span class="btn-icon">🗑️</span>
+                            <span class="btn-text">Clear All</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section glass-card" id="progressSection" style="display: none;">
+                    <div class="progress-3d">
+                        <spline-viewer url="https://prod.spline.design/mVQWyqzjznHQ8Ixf/scene.splinecode" class="progress-spline"></spline-viewer>
+                    </div>
+                    <div class="progress-content">
+                        <h3 id="progressTitle">Processing Resumes...</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                                <div class="progress-glow"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentage">0%</div>
+                        </div>
+                        <p class="progress-text" id="progressText">Initializing...</p>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <div class="results-header glass-card">
+                        <div class="results-title">
+                            <div class="section-icon">📊</div>
+                            <h2>Analysis Results</h2>
+                        </div>
+                        
+                        <div class="results-stats" id="resultsStats"></div>
+                        
+                        <div class="results-controls">
+                            <div class="control-group">
+                                <label for="sortSelect">Sort by:</label>
+                                <select id="sortSelect" class="custom-select">
+                                    <option value="score">Match Score</option>
+                                    <option value="name">File Name</option>
+                                    <option value="matches">Keyword Matches</option>
+                                </select>
+                            </div>
+                            <button id="exportBtn" class="btn-export">
+                                <span class="btn-icon">📥</span>
+                                <span class="btn-text">Export CSV</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="results-grid" id="resultsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+    <section id="score-checker" style="display: none; margin-top: 90px;">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section glass-card">
+                <div class="section-header">
+                    <div class="section-icon">📄</div>
+                    <h2>Single Resume Score Checker</h2>
+                </div>
+
+                <div class="job-section">
+                    <div class="form-group floating-label">
+                        <textarea id="scoreCheckerJD" rows="8" placeholder=" " required></textarea>
+                        <label for="scoreCheckerJD">Job Description & Requirements</label>
+                        <div class="input-decoration"></div>
+                    </div>
+                </div>
+
+                <div class="upload-section">
+                    <div class="section-header">
+                        <div class="section-icon">📁</div>
+                        <h2>Upload Resume</h2>
+                    </div>
+
+                    <div class="file-upload-area" id="scoreCheckerFileUploadArea">
+                        <div class="upload-animation">
+                            <div class="upload-icon-3d">
+                                <spline-viewer url="https://prod.spline.design/lVQWyqzjznHQ8Ixf/scene.splinecode" class="upload-spline"></spline-viewer>
+                            </div>
+                        </div>
+                        <div class="upload-content">
+                            <h3>Upload Resume PDF</h3>
+                            <p>or <span class="browse-link">browse file</span></p>
+                            <div class="upload-specs">
+                                <span class="spec-item">📄 PDF Only</span>
+                                <span class="spec-item">📊 Single File</span>
+                                <span class="spec-item">⚡ Instant Processing</span>
+                            </div>
+                        </div>
+                        <input type="file" id="scoreCheckerFileInput" accept=".pdf" hidden>
+                    </div>
+
+                    <div class="uploaded-files" id="scoreCheckerUploadedFiles"></div>
+                </div>
+
+                <div class="controls">
+                    <button id="scoreCheckerProcessBtn" class="btn-primary" disabled>
+                        <span class="btn-icon">🚀</span>
+                        <span class="btn-text">Analyze Resume</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button id="scoreCheckerClearBtn" class="btn-secondary">
+                        <span class="btn-icon">🗑️</span>
+                        <span class="btn-text">Clear All</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section glass-card" id="scoreCheckerProgressSection" style="display: none;">
+                <div class="progress-3d">
+                    <spline-viewer url="https://prod.spline.design/mVQWyqzjznHQ8Ixf/scene.splinecode" class="progress-spline"></spline-viewer>
+                </div>
+                <div class="progress-content">
+                    <h3 id="scoreCheckerProgressTitle">Processing Resume...</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="scoreCheckerProgressFill"></div>
+                            <div class="progress-glow"></div>
+                        </div>
+                        <div class="progress-percentage" id="scoreCheckerProgressPercentage">0%</div>
+                    </div>
+                    <p class="progress-text" id="scoreCheckerProgressText">Initializing...</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="scoreCheckerResultsSection" style="display: none;">
+                <div class="results-header glass-card">
+                    <div class="results-title">
+                        <div class="section-icon">📊</div>
+                        <h2>Analysis Results</h2>
+                    </div>
+
+                    <div class="results-stats" id="scoreCheckerResultsStats"></div>
+
+                    <div class="results-controls">
+                        <button id="scoreCheckerExportBtn" class="btn-export">
+                            <span class="btn-icon">📥</span>
+                            <span class="btn-text">Export CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-grid" id="scoreCheckerResultsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-3d">
+                <spline-viewer url="https://prod.spline.design/nVQWyqzjznHQ8Ixf/scene.splinecode" class="loading-spline"></spline-viewer>
+            </div>
+            <h3>Initializing ATS Tracker...</h3>
+            <p>Loading 3D components and AI models</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
